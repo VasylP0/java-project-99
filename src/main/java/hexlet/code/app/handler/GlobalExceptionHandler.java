@@ -2,6 +2,7 @@ package hexlet.code.app.handler;
 
 import hexlet.code.app.exception.InvalidRequestException;
 import hexlet.code.app.exception.ResourceNotFoundException;
+import io.sentry.Sentry;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import java.util.Map;
@@ -54,6 +55,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleUnexpectedException(
             Exception exception, HttpServletRequest request) {
         log.error("Unexpected application error", exception);
+        Sentry.captureException(exception);
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, request);
     }
 

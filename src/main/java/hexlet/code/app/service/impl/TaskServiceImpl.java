@@ -69,6 +69,10 @@ public class TaskServiceImpl implements TaskService {
 
         Task task = taskMapper.toEntity(dto);
 
+        if (task.getIndex() == null) {
+            task.setIndex(0);
+        }
+
         task.setTaskStatus(resolveStatus(dto.getStatus()));
 
         if (dto.getAssigneeId() != null) {

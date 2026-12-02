@@ -1,5 +1,7 @@
 # Менеджер задач (Java)
 
+[![Java CI](https://github.com/VasylP0/java-project-99/actions/workflows/ci.yml/badge.svg)](https://github.com/VasylP0/java-project-99/actions/workflows/ci.yml)
+
 [![hexlet-check](https://github.com/VasylP0/java-project-99/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/VasylP0/java-project-99/actions)
 
 ## Описание

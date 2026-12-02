@@ -7,7 +7,7 @@ WORKDIR /app
 COPY . .
 
 RUN chmod +x gradlew
-RUN ./gradlew bootJar --no-daemon
+RUN ./gradlew bootJar --no-daemon -PjavaVersion=21
 
 # Run the application
 FROM eclipse-temurin:21-jre

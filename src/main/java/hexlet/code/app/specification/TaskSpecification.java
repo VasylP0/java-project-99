@@ -5,6 +5,30 @@ import org.springframework.data.jpa.domain.Specification;
 
 public class TaskSpecification {
 
+    public static Specification<Task> build(
+            String titleCont, Long assigneeId, String status, Long labelId) {
+
+        Specification<Task> spec = (root, query, cb) -> cb.conjunction();
+
+        if (titleCont != null) {
+            spec = spec.and(titleContains(titleCont));
+        }
+
+        if (assigneeId != null) {
+            spec = spec.and(hasAssignee(assigneeId));
+        }
+
+        if (status != null) {
+            spec = spec.and(hasStatus(status));
+        }
+
+        if (labelId != null) {
+            spec = spec.and(hasLabel(labelId));
+        }
+
+        return spec;
+    }
+
     public static Specification<Task> titleContains(String title) {
         return (root, query, cb) ->
                 cb.like(cb.lower(root.get("name")), "%" + title.toLowerCase() + "%");
